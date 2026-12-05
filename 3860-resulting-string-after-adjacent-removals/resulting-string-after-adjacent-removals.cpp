@@ -1,32 +1,19 @@
 class Solution {
 public:
     string resultingString(string s) {
-        stack<int> ans;
+        string ans;
 
-        for(int i = 0; i < s.size(); i++) {
-            int n = (int)s[i] - 97;
-
-            if(ans.empty()) {
-                ans.push(n);
-            }
-            else if(ans.top() != (n+1)%26 &&
-                    (ans.top()+1)%26 != n) {
-                ans.push(n);
+        for(char c : s) {
+            if(!ans.empty() &&
+               ((ans.back() - 'a' + 1) % 26 == c - 'a' ||
+                (c - 'a' + 1) % 26 == ans.back() - 'a')) {
+                ans.pop_back();
             }
             else {
-                ans.pop();
+                ans.push_back(c);
             }
         }
 
-        string output;
-
-        while(!ans.empty()) {
-            output.push_back((char)(ans.top() + 97));
-            ans.pop();
-        }
-
-        reverse(output.begin(), output.end());
-
-        return output;
+        return ans;
     }
 };
