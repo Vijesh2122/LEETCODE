@@ -1,23 +1,19 @@
 class Solution {
 public:
     int findLHS(vector<int>& nums) {
+        sort(nums.begin(), nums.end());
 
-        unordered_map<int,int> freq;
+        int l = 0, ans = 0;
 
-        for(int x : nums)
-            freq[x]++;
+        for(int r = 0; r < nums.size(); r++) {
 
-        int maxi = 0;
+            while(nums[r] - nums[l] > 1)
+                l++;
 
-        for(auto &p : freq) {
-
-            int x = p.first;
-
-            if(freq.count(x+1)) {
-                maxi = max(maxi, p.second + freq[x+1]);
-            }
+            if(nums[r] - nums[l] == 1)
+                ans = max(ans, r-l+1);
         }
 
-        return maxi;
+        return ans;
     }
 };
