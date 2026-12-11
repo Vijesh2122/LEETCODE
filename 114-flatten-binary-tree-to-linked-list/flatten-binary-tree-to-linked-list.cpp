@@ -9,17 +9,35 @@
  *     TreeNode(int x, TreeNode *left, TreeNode *right) : val(x), left(left), right(right) {}
  * };
  */
+
 class Solution {
 public:
-    TreeNode* prev=nullptr;
-
     void flatten(TreeNode* root) {
-        if(root==nullptr)return;
-        flatten(root->right);
-        flatten(root->left);
-        root->right=prev;
-        root->left=nullptr;
-        prev=root;
-        
+
+        if (!root) return;
+
+        stack<TreeNode*> st;
+        st.push(root);
+
+        TreeNode* prev = nullptr;
+
+        while (!st.empty()) {
+
+            TreeNode* curr = st.top();
+            st.pop();
+
+            if (prev != nullptr) {
+                prev->left = nullptr;
+                prev->right = curr;
+            }
+
+            if (curr->right)
+                st.push(curr->right);
+
+            if (curr->left)
+                st.push(curr->left);
+
+            prev = curr;
+        }
     }
 };
